@@ -165,6 +165,10 @@ DB 테이블의 컬럼 하나하나는 사실상 도메인 용어입니다. 그 
 
 저장 위치: `data/key-tagger/docs/keyinfo/<제품>/`
 
+<img src="assets/readme/key-tagger.png" width="680" alt="Key-tagger의 balance 용어 노트: 정의, 키워드, 출현 컬럼">
+
+`balance` 용어 하나에 정의와 키워드, 출현 컬럼 두 개를 함께 남긴 화면입니다.
+
 #### Rusty-design (`/rd`)
 
 눈으로 놓치기 쉬운 화면 차이를 다룹니다.
@@ -172,6 +176,10 @@ DB 테이블의 컬럼 하나하나는 사실상 도메인 용어입니다. 그 
 1. 제품의 Playwright 테스트에서 화면 구조와 스크린샷을 수집합니다. 방법은 [packages/rd/README.md](packages/rd/README.md)를 참고합니다.
 2. QA 화면에서 기준(Golden)과 대상을 고릅니다.
 3. 요소의 이동 · 크기 변화와 픽셀 차이를 수치로 확인합니다.
+
+<img src="assets/readme/rusty-design.png" width="680" alt="Rusty-design 비교: 로그인 제목이 잘린 결함과 위치, 크기 변화 수치">
+
+시연용 결함 예시입니다. "로그인"이 "로"로 잘린 것을 크기 `63×28 → 30×28`로 보여 줍니다.
 
 #### Safe-room (`/safe-room`)
 
@@ -192,6 +200,10 @@ DB 테이블의 컬럼 하나하나는 사실상 도메인 용어입니다. 그 
 - **Health**: 참조 오류, 변경 이력, 시트와의 차이를 바탕으로 다시 검토할 TC를 분류합니다.
 - **Coverage**: 두 분류를 교차해 TC가 없는 조합을 보여 줍니다. 0인 칸은 누락 후보이며 판단은 사람이 합니다.
 - **규칙 영향 · 수정안**: 규칙이 바뀌면 관련 TC를 찾아 수정 전후를 비교하고, 승인한 것만 반영합니다.
+
+<img src="assets/readme/testcase-coverage.png" width="900" alt="대분류와 중분류를 교차한 TC 수 표">
+
+**Coverage** 화면입니다. 대분류와 중분류를 교차해 TC가 0인 칸을 표시합니다.
 
 파일이 JSON이므로 Claude Code, Codex, Antigravity 같은 코딩 도구를 **번역가**로 씁니다. 번역과 제안은 도구가, 결정은 QA가 합니다.
 
