@@ -1,0 +1,49 @@
+/* The isometric window, after KT's Tagging window (.keyinfo-modal-card, .kn-*). The dialog prefix outranks BP's sidebar rules. */
+dialog.bp-iso { width: max(1080px, calc(100vw - 340px)); max-width: calc(100vw - 40px); height: max(660px, calc(100vh - 100px)); max-height: calc(100vh - 24px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--ct-border-2); border-radius: 12px; background: var(--ct-surface); color: var(--ct-text); box-shadow: 0 24px 64px #00000088; font: 13px var(--font-ui); overflow-wrap: normal; }
+dialog.bp-iso::backdrop { background: #00000066; }
+dialog.bp-iso .bp-iso-card { display: flex; flex-direction: column; height: 100%; }
+dialog.bp-iso button { border: 1px solid var(--ct-border); border-radius: 6px; padding: 3px 12px; background: var(--ct-surface-2); color: var(--ct-text-2); font: inherit; cursor: pointer; }
+dialog.bp-iso button:disabled { cursor: default; opacity: 0.55; }
+dialog.bp-iso small { color: var(--ct-text-3); font-weight: 500; }
+dialog.bp-iso i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+
+dialog.bp-iso .bp-iso-head { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 18px; border-bottom: 1px solid var(--ct-border); cursor: grab; user-select: none; }
+dialog.bp-iso .bp-iso-head:active { cursor: grabbing; }
+dialog.bp-iso .bp-iso-head > span { font-size: 16.5px; font-weight: 600; }
+dialog.bp-iso .bp-iso-axes { display: flex; flex-wrap: wrap; gap: 2px; }
+dialog.bp-iso .bp-iso-tab { display: flex; border: 1px solid var(--ct-border); border-radius: 6px; background: var(--ct-surface-2); }
+dialog.bp-iso .bp-iso-tab button { border: 0; background: none; }
+dialog.bp-iso .bp-iso-tab button + button { padding: 3px 8px 3px 0; }
+dialog.bp-iso .bp-iso-tab[data-active='true'] { border-color: #3b78c4; background: #3b78c426; }
+dialog.bp-iso .bp-iso-tab[data-active='true'] button { color: #3b78c4; }
+dialog.bp-iso .bp-iso-head button.bp-iso-close { margin-left: auto; border: 0; background: none; padding: 2px 6px; font-size: 16px; }
+dialog.bp-iso .bp-iso-bar { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--ct-border); }
+dialog.bp-iso button.bp-iso-pill { border-radius: 12px; padding: 3px 10px; }
+dialog.bp-iso button.bp-iso-pill[aria-pressed='true'] { border-color: #3b78c4; background: #3b78c426; color: #3b78c4; }
+dialog.bp-iso .bp-iso-spread { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--ct-text-2); font-size: 12px; }
+
+dialog.bp-iso .bp-iso-pane { display: flex; flex: 1; min-height: 0; }
+dialog.bp-iso .bp-iso-left, dialog.bp-iso .bp-iso-right { display: flex; flex: none; flex-direction: column; min-height: 0; overflow-y: auto; }
+dialog.bp-iso .bp-iso-left { width: 280px; border-right: 1px solid var(--ct-border); }
+dialog.bp-iso .bp-iso-right { width: 240px; border-left: 1px solid var(--ct-border); }
+dialog.bp-iso .bp-iso-title { display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px; color: var(--ct-text-2); font-size: 13px; font-weight: 600; }
+dialog.bp-iso .bp-iso-list { display: flex; flex-direction: column; gap: 3px; padding: 0 8px 6px; }
+dialog.bp-iso .bp-iso-group { display: flex; flex-direction: column; gap: 3px; }
+dialog.bp-iso .bp-iso-group .bp-iso-title { padding: 6px 4px 2px; }
+dialog.bp-iso .bp-iso-item { display: flex; align-items: center; gap: 4px; border: 1px solid var(--ct-border); border-radius: 6px; background: var(--ct-surface-2); padding: 0 4px; }
+dialog.bp-iso .bp-iso-item[data-active='true'] { border-color: #3b78c4; background: #3b78c41a; }
+dialog.bp-iso .bp-iso-item button { display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; padding: 5px 2px; border: 0; background: none; color: var(--ct-text); text-align: left; }
+dialog.bp-iso .bp-iso-item button:disabled { opacity: 1; }
+dialog.bp-iso .bp-iso-item button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog.bp-iso .bp-iso-item button.bp-iso-icon { flex: none; justify-content: center; width: 20px; height: 20px; padding: 0; border: 1px solid var(--ct-border); }
+dialog.bp-iso .bp-iso-add { display: flex; gap: 4px; margin: 0; }
+dialog.bp-iso .bp-iso-list .bp-iso-add { margin-top: 3px; }
+dialog.bp-iso .bp-iso-add input { flex: 1; min-width: 0; border: 1px solid var(--ct-border); border-radius: 6px; padding: 5px 8px; background: var(--ct-surface-2); color: var(--ct-text); font: inherit; }
+dialog.bp-iso .bp-iso-add input:focus { outline: none; border-color: #3b78c4; }
+dialog.bp-iso .bp-iso-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--ct-text-2); font-size: 12px; }
+dialog.bp-iso .bp-iso-legend span { display: inline-flex; align-items: center; gap: 4px; }
+dialog.bp-iso .bp-iso-note { padding: 0 4px; }
+dialog.bp-iso .bp-iso-canvas { display: flex; flex: 1; min-width: 0; min-height: 0; align-items: center; justify-content: center; padding: 12px 14px; color: var(--ct-text); }
+dialog.bp-iso .bp-iso-canvas p { color: var(--ct-text-3); }
+dialog.bp-iso .bp-iso-canvas path[role='button'] { cursor: pointer; }
+@media (max-width: 900px) { dialog.bp-iso .bp-iso-left, dialog.bp-iso .bp-iso-right { width: 180px; } }

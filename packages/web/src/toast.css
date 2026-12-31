@@ -1,0 +1,11 @@
+/* control-tower toasts (REQ-0025, moved from Key-tagger): neutral dark surface, green success, red error. Not scoped to a page. */
+.app-toast {
+  font-family: var(--font-ui) !important;
+  font-size: 13px !important;
+  background: var(--ct-surface-2) !important;
+  border: 1px solid var(--ct-border-2) !important;
+  color: var(--ct-text) !important;
+  box-shadow: 0 8px 32px #00000066 !important;
+}
+.app-toast--success { background: #15803d !important; border-color: #16a34a !important; color: var(--ct-on-accent) !important; }
+.app-toast--error { background: #991b1b !important; border-color: #dc2626 !important; color: var(--ct-on-accent) !important; }

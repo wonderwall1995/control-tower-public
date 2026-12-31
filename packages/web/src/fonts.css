@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'Pretendard';
+  src: url('./assets/fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Bold text uses this ExtraBold face at normal weight, never Pretendard + font-weight bold.
+   One weight on a variable font pins its wght axis to 800. */
+@font-face {
+  font-family: 'Pretendard ExtraBold';
+  src: url('./assets/fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Yangjin';
+  src: url('./assets/fonts/yangjin.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --font-ui: 'Pretendard', 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --font-bold: 'Pretendard ExtraBold', 'Pretendard', 'Malgun Gothic', sans-serif;
+  --font-heading: 'Yangjin', 'Pretendard', 'Malgun Gothic', sans-serif;
+}
+@scope (.shell) to (.tc-root, .sr-root) {
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+/* REQ-0065: only product brand names use the heading face; other headings are Pretendard ExtraBold. */
+.sidebar-panel-title, h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bold);
+  font-weight: 400;
+}
+}

@@ -1,0 +1,18 @@
+# Build context for the app image (REQ-0023). Nothing local or secret goes in: data/ and .local/ are mounted at run time
+# (docker-compose.yml), so the image never carries Git-ignored settings, sync state or work files (REQ-0023 review).
+.git
+node_modules
+**/node_modules
+dist
+packages/rd/dist
+data
+.local
+.harness
+docs/ai
+.env
+.env.*
+**/*.key.json
+**/.secrets
+**/tc-to-json.config.json
+**/.sync
+*.log

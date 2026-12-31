@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "fields": {
+    "ID": "rwa-auth-020",
+    "기대 결과": "1. 새 탭이 열린다.\n2. github.com/cypress-io/cypress-realworld-app 으로 이동한다.\n3. 링크 옆에 (MIT License) 표기가 있다.",
+    "대분류": "로그인 페이지",
+    "동작": "1. 로고 아래 'Cypress Real World App' 링크를 클릭한다.",
+    "사전 조건": "로그인 또는 회원가입 페이지",
+    "소분류": "원본 출처",
+    "중분류": "레포 링크"
+  }
+}

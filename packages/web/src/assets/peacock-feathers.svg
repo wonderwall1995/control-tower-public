@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="640" viewBox="0 0 244 640" fill="none">
+  <defs>
+    <linearGradient id="vane" x1="0" y1="0" x2="90" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4d9380" stop-opacity=".88"/>
+      <stop offset=".52" stop-color="#258688" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#acae6c" stop-opacity=".60"/>
+    </linearGradient>
+    <radialGradient id="eye">
+      <stop stop-color="#79b3bd"/>
+      <stop offset=".36" stop-color="#1e6f80"/>
+      <stop offset=".62" stop-color="#50a59a"/>
+      <stop offset="1" stop-color="#adaf71"/>
+    </radialGradient>
+    <path id="feather-outline" d="M45 174C33 156 10 137 6 105-2 65 14 21 42 3 71 16 91 55 87 91 85 130 60 151 45 174Z"/>
+    <mask id="feather-outside" maskUnits="userSpaceOnUse" x="-10" y="-10" width="110" height="210" mask-type="luminance">
+      <rect x="-10" y="-10" width="110" height="210" fill="white"/>
+      <use href="#feather-outline" fill="black"/>
+    </mask>
+    <g id="feather">
+      <use href="#feather-outline" stroke="#252e2c" stroke-opacity=".85" stroke-width="10" stroke-linejoin="round" mask="url(#feather-outside)"/>
+      <path d="M45 174C33 156 10 137 6 105-2 65 14 21 42 3 71 16 91 55 87 91 85 130 60 151 45 174Z" fill="url(#vane)"/>
+      <g stroke="#6da48b" stroke-width=".65" opacity=".68">
+        <path d="M45 163Q13 141 9 112M45 153Q9 130 6 98M45 143Q7 113 7 84M44 132Q7 98 11 67M44 121Q11 81 17 53M43 110Q15 69 24 39M43 99Q23 58 31 26M43 87Q31 43 39 12"/>
+        <path d="M45 163Q77 139 83 110M45 153Q82 125 87 95M45 143Q86 112 86 80M44 132Q85 97 82 65M44 121Q82 83 76 52M43 110Q75 68 68 39M43 99Q67 55 58 24M43 87Q56 42 48 12"/>
+      </g>
+      <g stroke="#c2ba79" stroke-width=".45" opacity=".44">
+        <path d="M44 148Q15 126 10 102M44 126Q13 92 16 65M43 105Q23 67 29 42M45 148Q78 122 82 99M44 126Q79 94 77 65M43 105Q68 67 62 41"/>
+      </g>
+      <path d="M45 188C46 146 42 103 43 52" stroke="#bdb77c" stroke-width="1" opacity=".7"/>
+      <path d="M43 24C26 31 20 49 23 63 26 79 37 88 43 94 53 84 66 71 65 56 64 43 56 29 43 24Z" fill="#b1b074" fill-opacity=".58"/>
+      <path d="M43 30C30 35 25 49 28 62 31 73 37 80 43 85 52 78 61 67 59 55 58 44 52 34 43 30Z" fill="url(#eye)"/>
+      <path d="M43 43C33 46 31 54 34 62 36 68 41 72 44 74 51 69 56 63 54 55 53 48 49 44 43 43Z" fill="#155c6d"/>
+      <path d="M44 49C38 49 36 54 38 59 39 63 43 66 46 65 51 62 52 57 49 53 48 51 46 50 44 49Z" fill="#123151"/>
+      <path d="M37 49Q43 43 49 49" stroke="#81b0b0" stroke-width=".8" opacity=".6"/>
+    </g>
+  </defs>
+  <use href="#feather" transform="translate(34.14 303.87) rotate(76.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(278.14 303.87) rotate(76.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(138.56 592.09) rotate(-33.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(152.11 239.88) rotate(-85.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(128.48 28.47) rotate(143.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(128.48 668.47) rotate(143.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(97.72 27.51) rotate(149.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(97.72 667.51) rotate(149.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(28.59 170.00) rotate(14.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(272.59 170.00) rotate(14.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(181.17 10.50) rotate(148.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(181.17 650.50) rotate(148.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(171.49 215.59) rotate(46.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(181.77 263.70) rotate(-16.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(179.55 550.55) rotate(-42.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(168.73 378.84) rotate(-105.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-43.54 227.90) rotate(7.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(200.46 227.90) rotate(7.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(150.71 70.73) rotate(12.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(154.71 -0.19) rotate(-180.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(154.71 639.81) rotate(-180.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-19.82 145.02) rotate(42.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(224.18 145.02) rotate(42.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(16.77 278.38) rotate(21.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(260.77 278.38) rotate(21.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(5.26 355.31) rotate(120.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(249.26 355.31) rotate(120.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-24.70 72.99) rotate(-142.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(219.30 72.99) rotate(-142.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(54.82 82.61) rotate(-134.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(22.51 329.71) rotate(116.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(266.51 329.71) rotate(116.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(103.50 377.20) rotate(-88.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(54.43 365.84) rotate(126.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(151.23 505.54) rotate(-56.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(39.23 -18.39) rotate(-184.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(39.23 621.61) rotate(-184.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(283.23 -18.39) rotate(-184.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(283.23 621.61) rotate(-184.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(134.16 303.99) rotate(-129.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(187.90 406.21) rotate(122.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(74.16 241.03) rotate(130.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(146.43 412.21) rotate(-106.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(179.41 433.63) rotate(-83.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(156.08 346.77) rotate(-27.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(103.30 590.07) rotate(-181.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(182.06 105.93) rotate(-80.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(17.24 75.29) rotate(-103.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(261.24 75.29) rotate(-103.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(185.43 344.84) rotate(-4.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(28.00 428.27) rotate(10.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(272.00 428.27) rotate(10.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(147.86 139.34) rotate(44.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(148.25 169.25) rotate(-133.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-9.44 461.65) rotate(113.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(234.56 461.65) rotate(113.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(7.95 -3.77) rotate(24.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(7.95 636.23) rotate(24.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(251.95 -3.77) rotate(24.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(251.95 636.23) rotate(24.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-13.33 -35.40) rotate(-87.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-13.33 604.60) rotate(-87.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(230.67 -35.40) rotate(-87.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(230.67 604.60) rotate(-87.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(46.30 265.62) rotate(2.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(41.32 455.46) rotate(-137.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(285.32 455.46) rotate(-137.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(69.50 541.18) rotate(-91.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(61.92 510.00) rotate(55.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(66.17 445.46) rotate(-30.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(135.02 366.64) rotate(181.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-27.03 530.74) rotate(-23.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(216.97 530.74) rotate(-23.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(52.71 481.94) rotate(64.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-13.29 568.29) rotate(36.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(230.71 568.29) rotate(36.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(112.28 247.23) rotate(133.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(110.47 404.23) rotate(199.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(19.42 498.82) rotate(126.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(263.42 498.82) rotate(126.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(132.69 -10.48) rotate(-22.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(132.69 629.52) rotate(-22.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(56.67 206.68) rotate(81.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(96.67 211.08) rotate(47.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(189.53 521.98) rotate(153.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(16.07 530.89) rotate(-93.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(260.07 530.89) rotate(-93.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(158.63 471.42) rotate(61.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(139.84 444.99) rotate(-79.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-43.37 460.03) rotate(24.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(200.63 460.03) rotate(24.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(64.99 333.24) rotate(146.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-40.75 -7.66) rotate(-199.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-40.75 632.34) rotate(-199.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(203.25 -7.66) rotate(-199.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(203.25 632.34) rotate(-199.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(54.39 400.45) rotate(-48.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(22.00 43.60) rotate(-56.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(22.00 683.60) rotate(-56.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(266.00 43.60) rotate(-56.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(266.00 683.60) rotate(-56.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(176.77 178.23) rotate(-114.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-17.41 383.87) rotate(-179.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(226.59 383.87) rotate(-179.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(12.89 584.74) rotate(113.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(256.89 584.74) rotate(113.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(26.77 557.81) rotate(127.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(270.77 557.81) rotate(127.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-18.64 223.82) rotate(181.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(225.36 223.82) rotate(181.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(187.62 491.46) rotate(-105.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-38.37 373.16) rotate(187.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(205.63 373.16) rotate(187.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(107.49 -1.78) rotate(-62.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(107.49 638.22) rotate(-62.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(174.79 -30.29) rotate(-37.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(174.79 609.71) rotate(-37.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(16.95 230.45) rotate(86.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(260.95 230.45) rotate(86.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(106.19 278.62) rotate(100.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(134.38 525.29) rotate(-51.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(98.30 179.37) rotate(51.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(152.86 268.51) rotate(-215.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-18.71 42.76) rotate(130.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-18.71 682.76) rotate(130.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(225.29 42.76) rotate(130.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(225.29 682.76) rotate(130.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(95.79 306.16) rotate(190.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(133.37 103.61) rotate(-3.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(60.85 112.79) rotate(-128.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-34.88 273.91) rotate(-176.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(209.12 273.91) rotate(-176.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(138.65 210.73) rotate(-114.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(106.99 555.79) rotate(85.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-20.59 182.93) rotate(-94.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(223.41 182.93) rotate(-94.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(105.75 349.37) rotate(52.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(60.92 49.40) rotate(62.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(84.54 410.53) rotate(174.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(154.59 562.74) rotate(130.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(64.09 -1.21) rotate(163.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(64.09 638.79) rotate(163.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(96.77 85.29) rotate(-90.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(101.57 62.26) rotate(89.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-19.86 110.57) rotate(-133.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(224.14 110.57) rotate(-133.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(61.90 176.12) rotate(72.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-15.20 4.67) rotate(0.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-15.20 644.67) rotate(0.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(228.80 4.67) rotate(0.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(228.80 644.67) rotate(0.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-5.02 269.71) rotate(17.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(238.98 269.71) rotate(17.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(70.29 282.97) rotate(-184.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-6.53 317.02) rotate(-16.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(237.47 317.02) rotate(-16.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(182.02 73.46) rotate(55.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(100.07 457.44) rotate(-143.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(62.80 -43.69) rotate(131.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(62.80 596.31) rotate(131.9) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-12.17 498.86) rotate(-39.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(231.83 498.86) rotate(-39.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(196.85 580.36) rotate(30.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(112.68 484.79) rotate(45.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(115.29 138.59) rotate(-122.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(71.55 571.45) rotate(127.0) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(17.70 200.37) rotate(-108.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(261.70 200.37) rotate(-108.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(11.19 393.43) rotate(-165.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(255.19 393.43) rotate(-165.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(17.10 109.43) rotate(160.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(261.10 109.43) rotate(160.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(103.29 113.21) rotate(-112.6) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(7.06 156.19) rotate(196.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(251.06 156.19) rotate(196.4) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(173.50 42.84) rotate(101.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(173.50 682.84) rotate(101.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-7.18 434.14) rotate(133.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(236.82 434.14) rotate(133.8) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(185.37 142.27) rotate(165.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(-35.68 324.86) rotate(-206.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(208.32 324.86) rotate(-206.3) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(174.81 305.49) rotate(-128.2) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(68.41 145.16) rotate(-108.5) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(91.68 518.02) rotate(129.1) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(34.33 20.95) rotate(122.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(34.33 660.95) rotate(122.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(278.33 20.95) rotate(122.7) scale(.4) translate(-45 -95)"/>
+  <use href="#feather" transform="translate(278.33 660.95) rotate(122.7) scale(.4) translate(-45 -95)"/>
+</svg>

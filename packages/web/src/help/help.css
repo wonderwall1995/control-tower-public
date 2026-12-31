@@ -1,0 +1,18 @@
+/* Help pages (REQ-0098). The doubled class outranks each feature's own button rules. */
+.ct-help { flex: 1; align-self: stretch; justify-self: stretch; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: auto; box-sizing: border-box; background: var(--ct-bg); color: var(--ct-text); text-align: left; user-select: text; }
+/* Help renders inside each feature's root, whose bare element rules (header, label, input, small, p) would restyle it. */
+.ct-help.ct-help :where(div, header, section, h1, h2, p, ul, li, label, input, small) { all: revert; box-sizing: border-box; }
+.ct-help.ct-help > div { max-width: 780px; margin: 0 auto; padding: 24px 24px 64px; line-height: 1.7; font-size: 14px; }
+.ct-help.ct-help header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.ct-help.ct-help button { width: auto; padding: 5px 12px; border: 1px solid var(--ct-border); border-radius: 6px; background: var(--ct-surface); color: inherit; font: inherit; cursor: pointer; }
+.ct-help.ct-help h1 { font-size: 22px; margin: 0 0 8px; }
+.ct-help.ct-help h2 { font-size: 16px; margin: 28px 0 6px; padding-top: 14px; border-top: 1px solid var(--ct-border); }
+.ct-help.ct-help p { margin: 0; }
+.ct-help.ct-help ul { margin: 0; padding-left: 20px; }
+.ct-help.ct-help .ct-help-optout { display: grid; justify-items: end; gap: 2px; margin-left: auto; font-size: 13px; }
+.ct-help.ct-help .ct-help-optout label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.ct-help.ct-help .ct-help-optout small { color: var(--ct-text-2); font-size: 11.5px; }
+/* RD has its own Help page and only borrows the checkbox. */
+.ct-help-optout { display: grid; justify-items: end; gap: 2px; margin-left: auto; font-size: 13px; }
+.ct-help-optout label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.ct-help-optout small { color: var(--ct-text-2); font-size: 11.5px; }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "fields": {
+    "ID": "rwa-auth-018",
+    "기대 결과": "1. 모두 /signin 으로 이동한다.",
+    "대분류": "로그인 페이지",
+    "동작": "1. /, /bankaccounts, /user/settings, /loans, /auto-transfers, /transaction/new, /notifications 에 직접 접속한다.",
+    "사전 조건": "비로그인 상태",
+    "소분류": "비로그인 직접 접속",
+    "중분류": "접근 제어"
+  }
+}

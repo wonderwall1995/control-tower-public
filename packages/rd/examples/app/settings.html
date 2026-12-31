@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Settings</title>
+<style>body{margin:0;font:16px Arial;background:#f9fafb;color:#111827}header{height:56px;background:#111827}main{width:480px;margin:32px auto;padding:24px;background:#fff;border:1px solid #e5e7eb}label{display:flex;justify-content:space-between;padding:12px 0}
+body.dark{background:#0f172a;color:#e5e7eb}body.dark main{background:#1e293b;border-color:#334155}</style></head>
+<body><header></header><main><h1>설정</h1>
+<label>어두운 화면 <input type="checkbox" data-testid="dark-mode"></label>
+<label>알림 받기 <input type="checkbox" data-testid="notify" checked></label></main>
+<script>document.querySelector('[data-testid=dark-mode]').addEventListener('change',e=>document.body.classList.toggle('dark',e.target.checked));</script></body></html>

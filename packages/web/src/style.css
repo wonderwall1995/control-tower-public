@@ -1,0 +1,174 @@
+:root { font-family: var(--font-ui); color: var(--ct-text); background: var(--ct-bg); font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+/* control-tower styles stop at .tc-root so the merged TC page keeps its own look (REQ-0006). */
+@scope (.shell) to (.tc-root, .sr-root, .kt-root, .rd-root, .gt-root, .doctor-terminal) {
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #4a9c82; outline-offset: 3px; }
+/* Full-width header on top (over the sidebar column too), sidebar and page below. */
+:scope { display: grid; grid-template-columns: 244px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; }
+.sidebar { min-height: 0; display: flex; flex-direction: column; background: #102d2b; color: #d4e1dc; }
+.sidebar-header { flex: none; display: flex; justify-content: flex-start; margin: -12px -8px 12px; padding: 3px 8px 3px 14px; background: #152e28; border-bottom: 1px solid #839a7226; }
+.sidebar-body { position: relative; isolation: isolate; display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden auto; padding: 12px 8px 20px; background: linear-gradient(160deg, #163c37, #0c2529); }
+.sidebar-body::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url('./assets/peacock-feathers.svg') repeat center top / 244px 640px; opacity: .68; }
+.brand { display: flex; align-items: center; gap: 5px; width: fit-content; height: 24px; color: #fff; text-decoration: none; font-size: 16.5px; letter-spacing: -.6px; white-space: nowrap; }
+.brand-symbol { display: flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; background: #4e8064; color: #d9edbb; }
+.brand-symbol svg { display: block; width: 18px; height: 18px; }
+/* Yangjin sits high in its em box; trimming to cap height centres the letters, not the font metrics. */
+.brand-name { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+/* Collapse toggle: same 20px chevron as the TC sidebar; collapsed width = 5 + 20 + 5. Before the TC rule so TC still wins. */
+.sidebar-toggle { display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; margin: auto 0 auto auto; padding: 0; border: 1px solid #839a7266; border-radius: 5px; background: none; color: #d9edbb; cursor: pointer; }
+.sidebar-toggle:hover { background: #ffffff14; }
+.sidebar-toggle svg { display: block; width: 12px; height: 12px; }
+:scope[data-sidebar='collapsed'] { grid-template-columns: 30px minmax(0, 1fr); }
+:scope[data-sidebar='collapsed'] .sidebar-body { padding: 0; overflow: hidden; }
+:scope[data-sidebar='collapsed'] .sidebar-body > :not(.sidebar-header), :scope[data-sidebar='collapsed'] .brand { display: none; }
+:scope[data-sidebar='collapsed'] .sidebar-header { justify-content: center; height: 31px; margin: 0; padding: 0; }
+:scope[data-sidebar='collapsed'] .sidebar-toggle { margin: auto; }
+:scope[data-sidebar='collapsed'] .sidebar-toggle svg { transform: rotate(180deg); }
+/* TC brings its own tool sidebar, so the CT sidebar steps aside there. */
+:scope[data-page='tc'] .sidebar, :scope[data-page='safe-room'] .sidebar, :scope[data-page='api-factory'] .sidebar, :scope[data-page='key-tagger'] .sidebar, :scope[data-page='rd'] .sidebar, :scope[data-page='security-checker'] .sidebar, :scope[data-page='blue-print'] .sidebar, :scope[data-page='git-tracker'] .sidebar { display: none; }
+:scope[data-page='tc'], :scope[data-page='safe-room'], :scope[data-page='api-factory'], :scope[data-page='key-tagger'], :scope[data-page='rd'], :scope[data-page='security-checker'], :scope[data-page='blue-print'], :scope[data-page='git-tracker'] { grid-template-columns: minmax(0, 1fr); }
+.sidebar-button { display: flex; align-items: center; gap: 10px; width: 100%; height: 30px; padding: 0 10px; border: .5px solid #426151; border-radius: 6px; background: #203e33; color: #c5d7ca; font-size: 16px; line-height: 1; white-space: nowrap; }
+.sidebar-button:hover { background: #2b4b3d; }
+/* Groups are about two thirds of their first height: shorter buttons, tighter surface and title. */
+.sidebar-panel { margin: 0 8px 8px; padding: 3px; border: 1px solid #a6c98a66; border-radius: 13px; background: #8cae7733; box-shadow: 0 0 15px #a6cf832b, 0 0 30px #7aa56812; backdrop-filter: blur(3px); }
+.sidebar-panel-surface { padding: 5px 7px 6px; border: 1px solid #5d7d5766; border-radius: 9px; background: #234735e8; }
+.sidebar-panel-title { margin: 0 2px 5px; color: #d6e7c9; font-size: 8pt; line-height: 1.15; }
+.sidebar-panel-buttons { display: grid; gap: 4px; }
+.sidebar-panel .sidebar-button { height: 24px; }
+.status-button { color: #111713; background: #cfdec5ed; border-color: #a9bea0; box-shadow: 0 1px 2px #061e1826; }
+.status-button:hover { color: #111713; background: #dfebd6; }
+.status-button:active { background: #bdcfb2; }
+.status-button .signal-label { color: #374333; }
+.status-button .signal-dot { background: #73806d; }
+.status-button .signal-dot.received { background: #426a35; }
+.status-button .signal-dot.pending { background: #96721e; }
+.status-button .signal-dot.error { background: #a53e32; }
+.signal-dot { flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; background: #82958b; }
+.signal-dot.received { background: #b1dd8e; }
+.signal-dot.pending { background: #d2b874; }
+.signal-dot.error { background: #d29487; }
+.signal-label { margin-left: auto; font-size: 9px; color: #a6bda9; }
+/* Modal rule (DEC-0006): the dialog box itself has no padding, so a click whose target is the dialog is the backdrop. */
+.signal-dialog { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 1px solid var(--ov-ink); border-radius: 12px; background: var(--ov-bg); color: var(--ov-ink); }
+.dialog-head { flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 20px 16px 12px 24px; }
+.signal-dialog h2 { margin: 0; font-size: 18px; }
+.dialog-close { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -4px 0 0 auto; padding: 0; border: 1px solid var(--ov-ink); border-radius: 6px; background: transparent; color: var(--ov-ink); font-size: 18px; line-height: 1; }
+.dialog-close:hover, .overview-panel button:not(:disabled):hover { background: var(--ov-ink); color: var(--ov-bg); }
+.dialog-body { min-height: 0; overflow-y: auto; padding: 0 24px 24px; }
+/* Inner scrollbars look like part of the dialog: thin, rounded, inset, no arrow buttons. */
+.signal-dialog ::-webkit-scrollbar { width: 10px; height: 10px; }
+.signal-dialog ::-webkit-scrollbar-track { background: transparent; }
+.signal-dialog ::-webkit-scrollbar-thumb { background: var(--ov-ink); border: 3px solid transparent; border-radius: 6px; background-clip: padding-box; }
+.signal-dialog ::-webkit-scrollbar-button, .signal-dialog ::-webkit-scrollbar-corner { display: none; background: transparent; }
+.signal-dialog p { font-size: 13px; line-height: 1.8; }
+.signal-dialog form { margin-top: 20px; }
+.overview-panel :focus-visible { outline: 3px solid var(--ov-ink); outline-offset: 2px; }
+.overview-panel input { accent-color: var(--ov-ink); }
+@media (max-width: 700px) { :scope { grid-template-columns: 200px minmax(0, 1fr); } :scope[data-sidebar='collapsed'] { grid-template-columns: 30px minmax(0, 1fr); } :scope[data-page='tc'], :scope[data-page='safe-room'], :scope[data-page='api-factory'], :scope[data-page='key-tagger'], :scope[data-page='rd'], :scope[data-page='security-checker'], :scope[data-page='blue-print'], :scope[data-page='git-tracker'] { grid-template-columns: minmax(0, 1fr); } .brand { font-size: 15px; } .sidebar-button { padding: 0 8px; gap: 6px; } .sidebar-panel { margin-right: 0; margin-left: 0; } .sidebar-panel-surface { padding-right: 6px; padding-left: 6px; } .status-button { padding: 0 6px; gap: 5px; } }
+.overview { display: flex; flex-direction: column; min-height: 0; }
+.overview-header { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 2px 16px; border-bottom: 1px solid var(--ct-border); background: var(--ct-surface); }
+.overview-header nav { display: flex; gap: 6px; }
+.overview-header a { padding: 6px 14px; border-radius: 6px; background: var(--ct-text); color: var(--ct-surface); text-decoration: none; font-family: var(--font-bold); }
+/* Each page link always shows its project colour, selected or not: CT green, TC black. */
+.overview-header a.nav-ct { background: #163c37; color: var(--ct-on-accent); }
+@media (max-width: 520px) {
+  .overview-header { padding-inline: 6px; gap: 4px; overflow-x: auto; }
+  .overview-header nav { gap: 4px; }
+  .overview-header nav a { padding-inline: 7px; }
+  .overview-header > * { flex-shrink: 0; }
+}
+.overview-header a:hover { filter: brightness(1.25); }
+/* Safe-room is an auxiliary project: a door icon at the far right, not a page button like CT and TC. */
+.overview-header a.nav-door { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; padding: 0; border-radius: 50%; background: #8a5cf5; }
+.overview-header a.nav-door svg { width: 18px; height: 18px; }
+/* Factory icon sits just left of the Safe-room door (REQ-0017). */
+.overview-header a.nav-factory { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; padding: 0; border-radius: 50%; background: #808080; } /* gray identity (REQ-0022) */
+.overview-header a.nav-factory svg { width: 18px; height: 18px; }
+.overview-header a.nav-factory + a.nav-door { margin-left: 0; }
+.overview-header a.nav-doctor { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; padding: 0; border-radius: 50%; background: #163c37; color: var(--ct-on-accent); } /* CT's own tool: CT green (REQ-0028) */
+.overview-header a.nav-doctor svg { width: 18px; height: 18px; }
+.overview-header a.nav-doctor + a.nav-factory { margin-left: 0; }
+.overview-page { flex: 1; min-height: 0; overflow: auto; }
+/* A page's home picture: the whole picture, as large as the page allows, centred. */
+.home-page { background: var(--ov-bg); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 24px; overflow: hidden; }
+.home-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Sidebar menus open inside page.overview with the old dialog look, filling the page (they were modals). */
+.overview-page.signal-dialog.log-dialog { display: flex; flex-direction: column; width: auto; max-height: none; overflow: hidden; border: 0; border-radius: 0; }
+/* Settings opened from a feature: the same page.overview content as a window over that feature (REQ-0030, DEC-0027). */
+.overview-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: #0008; }
+.overview-modal > .overview-page.signal-dialog.log-dialog { width: min(1000px, 100%); height: min(760px, 100%); border: 1px solid var(--ov-ink); border-radius: 12px; }
+/* Settings sits at the very bottom of the sidebar. */
+.sidebar-bottom { margin-top: auto; }
+}
+
+/* Right sidebar width handle, shared by every page (REQ-0024). Sits on the sidebar's left edge. */
+.ct-right-resizer { position: absolute; top: 0; bottom: 0; left: -3px; width: 6px; cursor: col-resize; z-index: 5; touch-action: none; }
+.ct-right-resizer:hover, .ct-right-resizer:focus-visible { background: #8888884d; outline: none; }
+
+/* Central settings (REQ-0024), shown in page.overview: form layout here. */
+.settings-tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+.settings-tabs button { padding: 3px 10px; border: 1px solid var(--ov-ink); border-radius: 4px; background: none; }
+.settings-tabs button[aria-pressed='true'] { background: var(--ov-ink); color: var(--ov-bg); }
+.settings-form fieldset { margin: 0 0 12px; padding: 8px 12px 10px; border: 1px solid var(--ov-ink); border-radius: 6px; }
+.settings-form legend { padding: 0 4px; font-family: var(--font-bold); }
+.settings-field { display: grid; gap: 3px; margin: 6px 0; font-size: 13px; }
+.settings-field small { margin-left: 6px; }
+.settings-field input, .settings-field select, .settings-field textarea { padding: 5px 7px; border: 1px solid var(--ov-ink); border-radius: 4px; background: var(--ov-bg); color: inherit; font: inherit; }
+.settings-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.settings-note { margin: 6px 0; font-size: 12px; }
+.settings-help { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-size: 12px; }
+.settings-help label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.settings-actions { display: flex; justify-content: flex-end; }
+.settings-actions button { padding: 5px 16px; border: 0; border-radius: 4px; background: var(--ov-ink); color: var(--ov-bg); font-family: var(--font-bold); }
+/* Settings Header and common section forms (REQ-0027). */
+.settings-tabs { align-items: center; flex-wrap: wrap; }
+.settings-tabs-gap { flex: 1; }
+.settings-tabs svg { display: block; width: 16px; height: 16px; }
+.settings-badge { display: inline-block; width: fit-content; margin: 0 6px 0 0; padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; font-size: 11px; }
+.settings-help { display: block; font-size: 11px; }
+.settings-status { margin: 0 0 10px; padding: 6px 10px 6px 24px; border: 1px dashed var(--ov-ink); border-radius: 4px; font-size: 12px; }
+.settings-conflict { padding: 6px 10px; border: 1px solid var(--ov-ink); border-radius: 4px; font-size: 12px; }
+.settings-list { display: grid; gap: 8px; }
+.settings-list > button, .settings-list-item > button { justify-self: start; padding: 2px 10px; border: 1px solid var(--ov-ink); border-radius: 4px; background: none; }
+
+/* [W][D] mode switch right of the Safe-room door (REQ-0026). */
+.theme-toggle { width: 26px; height: 26px; margin-left: 6px; padding: 0; border: 1px solid var(--ct-text); border-radius: 6px; background: var(--ct-surface); color: var(--ct-text); font-family: var(--font-bold); font-size: 12px; cursor: pointer; }
+/* Settings › KT slot list (REQ-0030) */
+.kt-slot-list { display: grid; gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
+.kt-slot-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--ov-ink); border-radius: 4px; }
+.kt-slot-id { min-width: 3.2em; font-family: var(--font-bold); }
+.kt-slot-list input.kt-slot-name { flex: 1 1 140px; min-width: 0; padding: 3px 6px; border: 1px solid var(--ov-ink); border-radius: 4px; background: var(--ov-bg); color: var(--ov-ink); }
+.kt-slot-list button { padding: 2px 10px; border: 1px solid var(--ov-ink); border-radius: 4px; background: none; color: inherit; }
+.settings-actions { gap: 8px; }
+/* Settings › KT type colours (REQ-0030): the only hues in page.overview, because they are the setting itself. */
+.kt-type-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; margin: 0 0 10px; padding: 0; list-style: none; }
+.kt-type-colors label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.kt-type-colors input { flex: none; width: 30px; height: 24px; padding: 1px; border: 1px solid var(--ov-ink); border-radius: 4px; background: var(--ov-bg); }
+.kt-type-sample { flex: none; padding: 1px 8px; border-radius: 3px; font-size: 12px; }
+.home-open { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.grafana-page { display: flex; overflow: hidden; }
+.grafana-page iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+/* REQ-0051: every Settings tab is split in two, A | B. */
+.settings-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.settings-split > div { min-width: 0; padding-right: 16px; }
+.settings-split > div + div { padding: 0 0 0 16px; border-left: 1px solid var(--ov-ink); }
+.bp-font-setting { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.bp-font-setting h3 { margin: 0; font-size: 14px; }
+.bp-font-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.bp-font-setting button, .bp-font-setting input, .bp-font-setting select { padding: 4px 10px; border: 1px solid var(--ov-ink); border-radius: 4px; background: var(--ov-bg); color: var(--ov-ink); font: inherit; }
+.bp-font-setting button:disabled { opacity: 0.4; }
+.bp-font-row input { flex: 1; min-width: 0; }
+.bp-font-sample { width: 100%; box-sizing: border-box; margin: 0; padding: 10px; border: 1px solid var(--ov-ink); border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
+.settings-fold { margin: 8px 0; padding: 0 12px; border: 1px solid var(--ov-ink); border-radius: 6px; }
+.settings-fold[open] { padding-bottom: 12px; }
+.settings-fold > summary { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; font-family: var(--font-bold); font-size: 13px; }
+.settings-fold > summary::before { content: '▸'; }
+.settings-fold[open] > summary::before { content: '▾'; }
+.settings-fold-side { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-left: auto; font-family: var(--font-ui); }
+/* KT's own boxes inside a folded row (REQ-0065): no window around them. */
+.settings-kt-inline { display: contents; }
+.settings-kt-inline .db-conn-body, .settings-kt-inline .hermes-config { max-height: none; overflow: visible; padding-inline: 0; }
+@media (max-width: 700px) { .settings-split { grid-template-columns: minmax(0, 1fr); } .settings-split > div { padding: 0; } .settings-split > div + div { padding: 0; border-left: 0; } }

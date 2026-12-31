@@ -1,0 +1,73 @@
+{
+  "name": "@wonderwall1995/control-tower-rd",
+  "version": "0.1.0",
+  "description": "Design QA from control-tower's RD (rusty-design): capture screens in Playwright tests and compare them headlessly.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonderwall1995/control-tower.git",
+    "directory": "packages/rd"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "control-tower-rd": "./cli/index.ts"
+  },
+  "exports": {
+    ".": "./compare/index.ts",
+    "./png": "./compare/png.ts",
+    "./core": "./core/index.ts",
+    "./capture": "./capture-web/index.ts",
+    "./playwright": "./capture-web/playwright.ts",
+    "./fidelity": "./capture-web/fidelity.ts",
+    "./appium": "./capture-app/appium.ts",
+    "./appium": "./capture-app/appium.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "bin": {
+      "control-tower-rd": "./dist/cli/index.js"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/compare/index.d.ts",
+        "import": "./dist/compare/index.js"
+      },
+      "./png": {
+        "types": "./dist/compare/png.d.ts",
+        "import": "./dist/compare/png.js"
+      },
+      "./core": {
+        "types": "./dist/core/index.d.ts",
+        "import": "./dist/core/index.js"
+      },
+      "./capture": {
+        "types": "./dist/capture-web/index.d.ts",
+        "import": "./dist/capture-web/index.js"
+      },
+      "./playwright": {
+        "types": "./dist/capture-web/playwright.d.ts",
+        "import": "./dist/capture-web/playwright.js"
+      },
+      "./fidelity": {
+        "types": "./dist/capture-web/fidelity.d.ts",
+        "import": "./dist/capture-web/fidelity.js"
+      },
+      "./appium": {
+        "types": "./dist/capture-app/appium.d.ts",
+        "import": "./dist/capture-app/appium.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "pngjs": "7.0.0"
+  }
+}

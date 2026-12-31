@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "module": "nodenext", "moduleResolution": "nodenext", "jsx": "preserve",
+    "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true, "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true, "verbatimModuleSyntax": true, "isolatedModules": true, "erasableSyntaxOnly": true,
+    "types": ["node"]
+  },
+  "include": ["."]
+}

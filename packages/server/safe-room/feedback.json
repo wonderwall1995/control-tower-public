@@ -1,0 +1,43 @@
+[
+  {
+    "source": "policy.md",
+    "steps": [
+      { "id": "refund-before", "put": {
+        "policy.md": "# 환불 제품 명세\n기간 7일에서 14일로 변경\n#환불 #주문",
+        "a.md": "배송 #주문", "b.md": "포장 #주문", "c.md": "배송지 #주문",
+        "d.md": "송장 #주문", "e.md": "주소 #주문", "late.md": "마감일 장애 #환불"
+      }, "relevant": ["late.md"], "category": "product" },
+      { "id": "refund-after", "put": {"tc.md":"기간 경계 #환불"},
+        "approve": {"target":"tc.md","from":"#환불","to":"#환불"}, "relevant":["late.md"] }
+    ]
+  },
+  {
+    "source": "memo.md",
+    "steps": [
+      { "id": "reject-before", "put": {
+        "memo.md":"#환불 #주문", "a.md":"마감일 장애 #환불",
+        "b.md":"배송 #주문", "c.md":"주소 #주문", "d.md":"배송지 #주문",
+        "e.md":"송장 #주문", "f.md":"포장 #주문"
+      }, "relevant":["a.md"] },
+      { "id":"reject-loss", "put":{"old.md":"반복 #환불"}, "reject":"old.md", "relevant":["a.md"] },
+      { "id":"path-reuse", "put":{"old.md":"배송 #주문"}, "relevant":["a.md"] },
+      { "id":"reject-undo", "undo":"old.md", "put":{"old.md":"보관"}, "relevant":["a.md"] }
+    ]
+  },
+  {
+    "source":"draft.md",
+    "steps":[
+      { "id":"single", "put":{"draft.md":"초안 #환불","one.md":"테스트 #환불\n<!-- safe-room-category: quality -->"}, "category":"product" },
+      { "id":"duplicate", "put":{"two.md":"테스트 #환불\n<!-- safe-room-category: quality -->"}, "category":"product" },
+      { "id":"correction", "put":{"two.md":"취소 시험 #환불\n<!-- safe-room-category: quality -->","draft.md":"검토 기록 #환불"}, "category":"quality" }
+    ]
+  },
+  {
+    "source":"blank.md",
+    "steps":[
+      { "id":"none", "put":{"blank.md":"세션 #주문"}, "relevant":[], "category":"other" },
+      { "id":"noise", "put":{"shipping.md":"주소 #주문"}, "relevant":[] },
+      { "id":"unjudged", "relevant":null }
+    ]
+  }
+]

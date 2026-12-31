@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"signup-005","rev":1,"at":"2026-12-27T04:37:48.546Z","kind":"sync","via":"baseline","fields":{"ID":"signup-005","대분류":"로그인 페이지","중분류":"레포 링크","소분류":"레포 링크","동작":"1. Real World App 헤더 아래 원본 Repo 링크 클릭","기대 결과":"1. 새로운 브라우저 창이 나타난다.\n2. cypress 팀 realworld-app 레포 링크로 이동한다."},"hash":"cf4d027c84202d57"}

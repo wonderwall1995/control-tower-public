@@ -1,0 +1,69 @@
+/* API Factory: its own look, black and gray (REQ-0022: gray identity, pure black, neutral grays only; green/red stay as status). Sidebar width, place and header height match CT (DEC-0007). */
+@scope (.af-root) {
+:scope {
+  /* REQ-0026: neutrals are the shared light/dark tokens; gray #808080 is the identity. */
+  --black: var(--ct-surface); --line: var(--ct-border-2); --text: var(--ct-text); --muted: var(--ct-text-2); --gray: #808080;
+  display: grid; grid-template-columns: 244px minmax(0, 1fr); height: 100%; min-height: 0;
+  background: var(--ct-bg); color: var(--ct-text); font-family: var(--font-ui); font-size: 14px;
+}
+.af-left { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; background: var(--black); color: var(--text); border-right: 1px solid var(--line); }
+.af-brand { flex: none; display: flex; align-items: center; gap: 5px; height: 31px; padding: 0 5px 0 14px; border-bottom: 1px solid var(--line); }
+.af-brand-symbol { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gray); color: #000; }
+.af-brand-symbol svg { width: 16px; height: 16px; }
+.af-home { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+/* Home picture (REQ-0022): fills the main area, click shows the queue. */
+.af-home-view { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.af-logo { display: block; max-width: 100%; max-height: 100%; object-fit: contain; cursor: pointer; }
+.af-brand-name { line-height: 1; text-box: trim-both cap alphabetic; font-family: var(--font-heading); font-size: 16.5px; letter-spacing: -.6px; white-space: nowrap; }
+.af-health { margin: 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--ct-surface-2); }
+.af-light { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--font-bold); }
+.af-light i { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+:scope [data-level='ok'] .af-light i { background: #4cc38a; box-shadow: 0 0 6px #4cc38a; }
+:scope [data-level='warn'] .af-light i { background: var(--gray); }
+:scope [data-level='down'] .af-light i { background: #e5484d; }
+.af-health dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 0; font-size: 12px; }
+.af-health dt { color: var(--muted); }
+.af-health dd { margin: 0; overflow-wrap: anywhere; }
+.af-count { display: contents; }
+.af-nav { display: flex; flex-direction: column; gap: 4px; padding: 0 10px; }
+.af-nav button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--text); text-align: left; }
+.af-nav button[aria-pressed='true'] { background: var(--gray); border-color: var(--gray); color: #000; font-family: var(--font-bold); }
+.af-main { grid-area: 1 / 2; min-width: 0; min-height: 0; overflow: auto; padding: 16px 20px; }
+/* REQ-0065: a work-in-progress notice over the logo and every view; it does not block clicks. */
+.af-wip { grid-area: 1 / 2; z-index: 2; display: grid; place-items: center; padding: 16px; pointer-events: none; }
+.af-wip p { margin: 0; padding: 16px 28px; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--ct-surface) 88%, transparent); text-align: center; color: var(--ct-text); }
+.af-wip strong { display: block; margin-bottom: 6px; font-family: var(--font-bold); font-size: 40px; letter-spacing: 4px; }
+.af-error { padding: 8px 12px; border-radius: 4px; background: #fde2e1; color: #8c1d18; }
+.af-empty { color: var(--ct-text-2); }
+.af-queue { width: 100%; border-collapse: collapse; font-size: 13px; }
+.af-queue th, .af-queue td { padding: 6px 8px; border-bottom: 1px solid var(--ct-border); text-align: left; vertical-align: top; }
+.af-queue th { font-family: var(--font-bold); color: var(--ct-text-2); }
+.af-queue small { display: block; color: var(--ct-text-3); }
+.af-queue small.af-warning { color: var(--ct-text-2); }
+.af-badge { padding: 1px 6px; border-radius: 3px; background: var(--ct-surface-3); white-space: nowrap; }
+tr[data-status='done'] .af-badge, tr[data-status='pass'] .af-badge { background: #c9ecd8; color: #000; }
+tr[data-status='running'] .af-badge { background: var(--ct-border-2); }
+.af-queue button { padding: 3px 10px; border: 1px solid var(--ct-text); border-radius: 4px; background: var(--ct-text); color: var(--ct-surface); }
+.af-queue button:disabled { opacity: .5; }
+.af-run { display: flex; gap: 8px; margin-bottom: 10px; }
+.af-run button, .af-empty button { height: 30px; padding: 0 12px; border: 1px solid var(--ct-text); border-radius: 4px; background: var(--ct-text); color: var(--ct-surface); }
+.af-run button:disabled { opacity: .5; }
+.af-queue button { white-space: nowrap; }
+.af-queue th { white-space: nowrap; }
+.af-actions { white-space: nowrap; }
+.af-actions button + button { margin-left: 4px; }
+.af-queue small.af-restart { font-family: var(--font-bold); }
+.af-member { margin-top: 4px; }
+.af-env { margin-bottom: 10px; }
+.af-env label { display: inline-flex; align-items: center; gap: 6px; margin: 6px 12px 0 0; }
+.af-env input { height: 28px; width: 320px; max-width: 100%; padding: 0 8px; border: 1px solid var(--ct-border-2); border-radius: 4px; background: var(--ct-surface); color: var(--ct-text); }
+.af-env small { display: block; color: var(--ct-text-3); }
+.af-member em { font-style: normal; color: var(--ct-text-3); }
+.af-member button { margin-left: 8px; }
+.af-tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 10px; border-bottom: 1px solid var(--ct-border-2); }
+.af-tabs button { flex: none; padding: 6px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ct-text-2); cursor: pointer; }
+.af-tabs button[aria-selected='true'] { border-bottom-color: var(--ct-text); color: var(--ct-text); font-family: var(--font-bold); }
+.af-tabs em { margin-left: 6px; padding: 0 5px; border-radius: 8px; background: var(--ct-surface-3); font-style: normal; font-size: 11px; }
+.af-spec { max-height: 420px; overflow: auto; margin: 8px 0 0; padding: 10px; border: 1px solid var(--ct-border); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 700px) { :scope { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .af-left { padding-bottom: 10px; } .af-main, .af-wip { grid-area: 2 / 1; } }
+}

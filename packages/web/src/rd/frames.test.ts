@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createDocument, createFrame, createNode, exportSpecification, parseDocument, renderFrameSvg, renderPageSvg, serializeDocument, WORKSPACE } from '@wonderwall1995/control-tower-rd/core';
+import { absoluteNode, adoptNodes, frameAt, nextFramePosition, placeNode, reparentNode } from './frames.ts';
+const v1 = { version: 1, title: '이전 문서', guidelines: '', tokens: { colors: [], spacing: [], radii: [] }, pages: [{ id: 'p-home', name: '홈', width: 390, height: 844, background: '#fafafa', notes: '모바일 홈', nodes: [{ ...createNode('rectangle'), id: 'n-box', x: 20, y: 30 }] }] };
+void test('Version 1 documents open as one frame per page without moving objects', () => {
+    const doc = parseDocument(JSON.stringify(v1));
+    assert.equal(doc.version, 2);
+    const page = doc.pages[0]!, frame = page.frames[0]!;
+    assert.deepEqual({ id: page.id, name: page.name, frames: page.frames.length }, { id: 'p-home', name: '홈', frames: 1 });
+    assert.deepEqual({ name: frame.name, width: frame.width, height: frame.height, background: frame.background, notes: frame.notes, clip: frame.clip }, { name: '홈', width: 390, height: 844, background: '#fafafa', notes: '모바일 홈', clip: true });
+    assert.deepEqual({ x: page.nodes[0]!.x, y: page.nodes[0]!.y, frameId: page.nodes[0]!.frameId }, { x: 20, y: 30, frameId: frame.id });
+    assert.deepEqual(parseDocument(serializeDocument(doc)), doc);
+    assert.ok(frame.x >= 0 && frame.x + frame.width <= WORKSPACE.width);
+});
+void test('Frame export holds only its own objects, clipped to the frame', () => {
+    const doc = createDocument(), page = doc.pages[0]!, frame = page.frames[0]!;
+    const other = { ...createFrame('둘째', 200, 100), x: 100, y: 100 };
+    page.frames.push(other);
+    page.nodes.push({ ...createNode('rectangle'), id: 'n-inside', x: 1200, y: 10, width: 200, frameId: frame.id }, { ...createNode('ellipse'), id: 'n-loose', x: frame.x + 10, y: frame.y + 10 }, { ...createNode('text'), id: 'n-other', frameId: other.id });
+    const svg = renderFrameSvg(doc, page.id, frame.id);
+    assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">'));
+    assert.ok(svg.includes('data-node-id="n-inside"') && !svg.includes('n-loose') && !svg.includes('n-other'));
+    const editor = renderPageSvg(doc, page.id, true);
+    assert.ok(editor.includes('<svg data-frame-id="' + frame.id + '" x="' + frame.x + '" y="' + frame.y + '" width="1280" height="800" overflow="hidden">'));
+    page.frames[0]!.clip = false;
+    assert.ok(renderPageSvg(doc, page.id).includes('overflow="visible"'));
+    const spec = exportSpecification(doc, page.id, frame.id);
+    assert.ok(spec.includes('오른쪽 120 px') && spec.includes('(프레임 기준)'));
+    assert.ok(!spec.includes('캔버스 객체') && exportSpecification(doc).includes('캔버스 객체 (프레임 밖, 출력 제외)'));
+});
+void test('Objects keep their screen position when they change frames', () => {
+    const doc = createDocument(), page = doc.pages[0]!, frame = page.frames[0]!;
+    const node = { ...createNode('rectangle'), x: 10, y: 20, frameId: frame.id };
+    page.nodes.push(node);
+    const loose = reparentNode(page, node, undefined);
+    assert.deepEqual({ x: loose.x, y: loose.y, frameId: loose.frameId }, { x: frame.x + 10, y: frame.y + 20, frameId: undefined });
+    assert.deepEqual(absoluteNode(page, node), { ...node, x: frame.x + 10, y: frame.y + 20 });
+    assert.deepEqual(placeNode(loose, frame), node);
+    assert.equal(frameAt(page, { x: frame.x + 1, y: frame.y + 1 })?.id, frame.id);
+    assert.equal(frameAt(page, { x: frame.x - 1, y: frame.y }), undefined);
+    const pasted = adoptNodes(page, [{ ...node, frameId: 'f-elsewhere' }, loose], frame);
+    assert.deepEqual(pasted.map(item => item.frameId), [frame.id, frame.id]);
+    const next = nextFramePosition(page, 1280, 800);
+    assert.deepEqual(next, { x: frame.x + frame.width + 80, y: frame.y });
+});

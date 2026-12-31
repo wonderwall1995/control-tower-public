@@ -1,0 +1,5 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Main</title>
+<style>body{margin:0;font:16px Arial;background:#f9fafb}header{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px;background:#111827;color:#fff}nav a{color:#fff;margin-left:16px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px}section{padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:8px}</style></head>
+<body><header><b>Shop</b><span class="today" data-testid="today"></span><nav><a href="/main">홈</a><a href="/settings">설정</a></nav></header>
+<main><section data-testid="card-orders"><h2>주문</h2><p>12건</p></section><section data-testid="card-sales"><h2>매출</h2><p>3,400,000원</p></section><section data-testid="card-users"><h2>회원</h2><p>581명</p></section></main>
+<script>document.querySelector('.today').textContent=new Date().toLocaleString('ko-KR');</script></body></html>

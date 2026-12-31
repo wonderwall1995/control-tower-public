@@ -1,0 +1,6 @@
+{
+  "version": 1, "name": "strict-1",
+  "identifier": 6, "reference": 4, "tag": 1, "title": 1,
+  "maxAdjustment": 0, "perPeer": 1, "minExamples": 3,
+  "majorityPercent": 65, "limit": 3
+}

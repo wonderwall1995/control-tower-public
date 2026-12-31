@@ -1,0 +1,91 @@
+{
+  "name": "cypress-realworld-for-portfolio",
+  "dockerfile": "Dockerfile",
+  "appRoot": "/app",
+  "db": {
+    "image": "postgres:17-alpine",
+    "env": {
+      "POSTGRES_USER": "rwa",
+      "POSTGRES_PASSWORD": "factory",
+      "POSTGRES_DB": "rwa"
+    },
+    "ready": "pg_isready -U rwa -d rwa"
+  },
+  "env": {
+    "NODE_ENV": "development",
+    "DATABASE_URL": "postgresql://rwa:factory@db:5432/rwa?schema=public",
+    "PORT": "7201",
+    "PAGINATION_PAGE_SIZE": "10",
+    "CHOKIDAR_USEPOLLING": "false"
+  },
+  "secrets": [
+    "SESSION_SECRET",
+    "TEST_RUN_SECRET"
+  ],
+  "prepare": [
+    "pnpm --filter @rwa/api exec prisma migrate deploy"
+  ],
+  "web": {
+    "cwd": "apps/web",
+    "command": "pnpm start:host",
+    "env": {
+      "VITE_BACKEND_PORT": "{recorderPort}"
+    }
+  },
+  "api": {
+    "cwd": "apps/api",
+    "command": "node {inspect} node_modules/ts-node/dist/bin.js --files src/app.ts",
+    "env": {
+      "VITE_BACKEND_PORT": "{apiPort}"
+    }
+  },
+  "ports": {
+    "api": 7202,
+    "recorder": 7300,
+    "inspect": 9229
+  },
+  "health": "http://127.0.0.1:7201/api/checkAuth",
+  "bodyPaths": [
+    "/api/graphql"
+  ],
+  "e2e": {
+    "image": "mcr.microsoft.com/playwright:v1.65.0-noble",
+    "install": "npm install -g --no-fund --no-audit pnpm@10.0.0 && CI=true pnpm install --frozen-lockfile --ignore-scripts",
+    "command": "pnpm exec playwright test --project=chromium --reporter=list",
+    "env": {
+      "PORT": "7201"
+    }
+  },
+  "recordExchange": true,
+  "cases": {
+    "image": "node:24-alpine",
+    "baseUrl": "http://127.0.0.1:7201"
+  },
+  "clients": [
+    {
+      "name": "web",
+      "headers": {
+        "accept": "application/json, text/plain, */*"
+      },
+      "usage": {
+        "kind": "observed"
+      }
+    },
+    {
+      "name": "mobile",
+      "headers": {
+        "accept": "application/json",
+        "user-agent": "Dart/3.0 (dart:io)"
+      },
+      "usage": {
+        "kind": "source-scan",
+        "repo": ".targets/cypress-realworld-for-portfolio-mobile",
+        "rev": "HEAD",
+        "include": [
+          "apps/mobile/lib/core/api_client.dart"
+        ],
+        "prefix": "/api"
+      }
+    }
+  ]
+}

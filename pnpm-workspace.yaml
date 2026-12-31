@@ -1,0 +1,15 @@
+packages:
+  - packages/*
+# Scripts, node_modules and tooling live at the root; runtime deps are still declared per package.
+shamefullyHoist: true
+# Key-tagger (REQ-0018): ssh2 runs in pure JS; its optional native speedups (ssh2, cpu-features) are not compiled.
+allowBuilds:
+  cpu-features: false
+  ssh2: false
+  # drizzle-kit (REQ-0023): esbuild ships prebuilt binaries as optional packages; its install script only checks them.
+  esbuild: false
+minimumReleaseAgeExclude:
+  - lucide-react@1.95.0
+# drizzle-kit (REQ-0023) still pulls esbuild 0.18 through the deprecated @esbuild-kit loader (GHSA-67mh-4wv8-2f99, dev server only); pin the fixed line.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12

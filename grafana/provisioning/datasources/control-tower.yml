@@ -1,0 +1,15 @@
+# REQ-0050: the CT database, through a read-only role (docker-compose grafana-db-init).
+apiVersion: 1
+datasources:
+  - name: Control Tower DB
+    uid: control-tower-db
+    type: grafana-postgresql-datasource
+    url: db:5432
+    user: grafana_ro
+    isDefault: true
+    jsonData:
+      database: control_tower
+      sslmode: disable
+      postgresVersion: 1700
+    secureJsonData:
+      password: $CONTROL_TOWER_GRAFANA_DB_PASSWORD

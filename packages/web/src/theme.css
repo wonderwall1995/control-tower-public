@@ -1,0 +1,29 @@
+/* control-tower light/dark tokens (REQ-0026). One neutral scale, mirrored between the modes: from the page background to the
+   strongest text. Feature CSS uses these for every neutral (grays, black, white); identity and status hues stay their own.
+   Order: bg · surface · surface-2 · surface-3 · border · border-2 · text-3 · text-2 · text. */
+:root, :root[data-theme='light'] {
+  color-scheme: light;
+  --ct-bg: #f5f5f5; --ct-surface: #ffffff; --ct-surface-2: #f0f0f0; --ct-surface-3: #e6e6e6;
+  --ct-border: #dcdcdc; --ct-border-2: #c4c4c4;
+  --ct-text-3: #767676; --ct-text-2: #555555; --ct-text: #111111;
+  /* Hover/active tint over any surface; text on an identity-colored fill. */
+  --ct-overlay: rgba(0, 0, 0, 0.04); --ct-overlay-2: rgba(0, 0, 0, 0.08); --ct-on-accent: #ffffff;
+  /* page.overview (Settings, Doctor, logs, runs) is pure black and white, nothing between (REQ-0030, DEC-0027). */
+  --ov-bg: #fff; --ov-ink: #000;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ct-bg: #000000; --ct-surface: #111111; --ct-surface-2: #1c1c1c; --ct-surface-3: #262626;
+  --ct-border: #2b2b2b; --ct-border-2: #3b3b3b;
+  --ct-text-3: #737373; --ct-text-2: #a2a2a2; --ct-text: #e7e7e7;
+  --ct-overlay: rgba(255, 255, 255, 0.06); --ct-overlay-2: rgba(255, 255, 255, 0.12); --ct-on-accent: #ffffff;
+  --ov-bg: #000; --ov-ink: #fff;
+}
+
+/* Settings button in every feature's sidebar Header (REQ-0030): one fixed place, 192px from the sidebar's left edge, whether or not
+   the feature has a collapse button (which keeps the 20px at the right end). A narrowed sidebar (RD, KT) keeps it inside. */
+.sr-brand, .side-brand, .gt-brand, .af-brand, .kt-brand-row, .rd-brand-cell { position: relative; }
+/* The class is repeated to outrank each feature's own button:hover (TC and RD painted it light gray under the white icon). No hover effect. */
+button.ct-settings-btn.ct-settings-btn.ct-settings-btn.ct-settings-btn { position: absolute; top: calc(50% - 10px); left: min(192px, calc(100% - 25px)); display: grid; place-items: center; width: 20px; min-width: 0; height: 20px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 5px; background: #000; color: #fff; font-size: 0; line-height: 0; cursor: pointer; }
+:root[data-theme='dark'] button.ct-settings-btn.ct-settings-btn.ct-settings-btn.ct-settings-btn { background: #fff; color: #000; }
+button.ct-settings-btn svg { display: block; width: 14px; height: 14px; }

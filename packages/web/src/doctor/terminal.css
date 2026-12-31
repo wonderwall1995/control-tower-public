@@ -1,0 +1,115 @@
+/* Keep the app navigation, but give the terminal the entire workspace. */
+.shell:has(> main > .doctor-terminal) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.shell:has(> main > .doctor-terminal) > .sidebar { display: none; }
+
+.doctor-terminal {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b111a;
+  color: #cbd6e3;
+  color-scheme: dark;
+  font: 13px/1.55 "Cascadia Mono", Consolas, "Malgun Gothic", monospace;
+  overflow-wrap: anywhere;
+  --dt-line: #283545;
+  --dt-dim: #97a9bf;
+  --dt-accent: #70d8f2;
+}
+.doctor-terminal :is(button, input) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+}
+.doctor-terminal button { cursor: pointer; }
+.doctor-terminal button:disabled { opacity: .55; cursor: progress; }
+.doctor-terminal button:hover:not(:disabled) { color: #fff; text-decoration: underline; }
+.doctor-terminal :is(button, input):focus-visible { outline: 2px solid var(--dt-accent); outline-offset: 2px; }
+.doctor-terminal header, .dt-status, .dt-line, .dt-input, .dt-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.doctor-terminal header {
+  padding: 10px 24px;
+  background: #131d2a;
+  border-bottom: 1px solid var(--dt-line);
+}
+.doctor-terminal h2 { color: #f1f6fb; font: inherit; font-size: 16px; font-weight: 600; margin: 0; }
+.doctor-terminal h2 span, .doctor-terminal b, .dt-settings { color: var(--dt-accent); }
+.dt-mode { color: var(--dt-dim); font-size: 11px; letter-spacing: .09em; }
+.doctor-terminal .dt-close { font: 22px/1 monospace; margin-left: auto; width: 28px; height: 28px; }
+.dt-output { flex: 1; min-height: 0; overflow: auto; padding: 14px 26px 20px; scrollbar-color: #45576c transparent; }
+.dt-status { flex-wrap: wrap; color: var(--dt-dim); }
+.dt-status > span:first-child { font-size: 15px; color: #edf6ff; }
+.dt-status button { margin-left: auto; color: var(--dt-accent); }
+.doctor-terminal h3 {
+  margin: 18px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d9e8f6;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .11em;
+}
+.doctor-terminal h3 span { color: var(--dt-dim); }
+.doctor-terminal h3::after { content: ""; height: 1px; flex: 1; background: var(--dt-line); }
+.doctor-terminal ul { list-style: none; padding: 0; margin: 0; }
+.dt-line { align-items: baseline; }
+.doctor-terminal .dt-item {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1em 7.2em 11.5em minmax(0, 1fr);
+  text-align: left;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+}
+.doctor-terminal .dt-item:hover:not(:disabled) { text-decoration: none; background: #142233; }
+.dt-mark, .dt-detail { color: var(--dt-dim); }
+.dt-item strong { font-weight: 500; color: #f1f6fb; }
+.doctor-terminal .dt-settings { flex: none; color: var(--dt-accent); font-size: 12px; }
+.doctor-terminal [data-state="ok"] { --dt-state: #72dfa6; }
+.doctor-terminal [data-state="warn"] { --dt-state: #ffca76; }
+.doctor-terminal [data-state="fail"] { --dt-state: #ff8c99; }
+.doctor-terminal [data-state="unset"] { --dt-state: #a8bcff; }
+.doctor-terminal [data-state="unknown"] { --dt-state: #a1b0c4; }
+.dt-state, .dt-summary [data-state] { color: var(--dt-state); }
+.doctor-terminal dl {
+  margin: 2px 0 10px 9em;
+  padding: 5px 14px;
+  border-left: 2px solid #354759;
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 4px;
+}
+.doctor-terminal dt { color: var(--dt-dim); }
+.doctor-terminal dd { margin: 0; }
+.dt-summary { margin-top: 16px; border-top: 1px solid var(--dt-line); padding-top: 14px; flex-wrap: wrap; color: var(--dt-dim); }
+.doctor-terminal form { border-top: 1px solid var(--dt-line); padding: 12px 26px; background: #101925; }
+.inspector-dock ~ main .doctor-terminal form { padding-left: 48px; }
+.dt-message { color: var(--dt-dim); margin-bottom: 8px; white-space: pre-wrap; }
+.dt-input input { flex: 1; min-width: 0; caret-color: var(--dt-accent); }
+.dt-input input::placeholder { color: var(--dt-dim); }
+.dt-input button { color: var(--dt-dim); }
+.doctor-terminal [role="alert"] { color: #ff8c99; }
+@media (max-width: 950px) {
+  .doctor-terminal .dt-item { grid-template-columns: 1em 7em minmax(0, 1fr); }
+  .dt-detail { grid-column: 2 / -1; }
+  .doctor-terminal dl { margin-left: 1.5em; }
+}
+@media (max-width: 600px) {
+  .dt-output, .doctor-terminal header, .doctor-terminal form { padding-inline: 12px; }
+  .dt-line { display: block; }
+  .doctor-terminal .dt-settings { margin: 0 0 6px 1.8em; }
+  .doctor-terminal .dt-item { width: 100%; }
+  .doctor-terminal dl { grid-template-columns: minmax(0, 1fr); }
+}

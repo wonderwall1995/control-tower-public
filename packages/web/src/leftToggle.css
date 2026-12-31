@@ -1,0 +1,9 @@
+/* The doubled class outranks each tab's own button rules. */
+button.ct-left-toggle.ct-left-toggle { position: absolute; top: calc(50% - 10px); right: 5px; display: grid; place-items: center; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 5px; background: none; color: inherit; cursor: pointer; }
+.ct-left-toggle svg { display: block; width: 12px; height: 12px; }
+.ct-left-toggle[aria-expanded='false'] svg { transform: rotate(180deg); }
+/* Collapsed: only the toggle is left in the sidebar. */
+.ct-left-closed > :not(.ct-left-head), .ct-left-closed > .ct-left-head > :not(.ct-left-toggle) { display: none !important; }
+.ct-left-closed > .ct-left-head { justify-content: center !important; padding: 0 !important; }
+.ct-left-head { position: relative; }
+.ct-left-closed > .ct-left-head { box-sizing: border-box; min-height: 31px; }

@@ -1,0 +1,7 @@
+{
+  "name": "@control-tower/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tauri desktop shell over the control-tower web screen (REQ-0097)."
+}

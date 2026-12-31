@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node"],
+    "module": "nodenext", "moduleResolution": "nodenext", "rewriteRelativeImportExtensions": true,
+    "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true, "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true, "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true, "skipLibCheck": true,
+    "declaration": true, "noEmitOnError": true,
+    "rootDir": ".", "outDir": "dist"
+  },
+  "include": ["core", "compare", "capture-web", "capture-app", "cli"],
+  // Cypress 보류(REQ-0021): 소스는 남기고 배포 빌드에서 뺀다.
+  "exclude": ["capture-web/cypress.ts", "capture-web/cypressPlugin.ts"]
+}

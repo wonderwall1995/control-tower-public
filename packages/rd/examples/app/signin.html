@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Sign in</title>
+<style>body{margin:0;font:16px Arial;background:#f3f4f6}header{height:56px;background:#111827}main{width:360px;margin:64px auto;padding:24px;background:#fff;border-radius:8px}label{display:block;margin:12px 0 4px}input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #d1d5db}button{margin-top:16px;width:100%;padding:10px;border:0;background:#2563eb;color:#fff}[data-testid=signin-error]{margin-top:12px;color:#b91c1c}</style></head>
+<body><header></header><main><h1>로그인</h1>
+<form data-testid="signin-form"><label for="email">이메일</label><input id="email" data-testid="email" type="email">
+<label for="password">비밀번호</label><input id="password" data-testid="password" type="password">
+<button data-testid="signin" type="submit">로그인</button></form>
+<p data-testid="signin-error" hidden>이메일 또는 비밀번호가 맞지 않습니다.</p></main>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('[data-testid=signin-error]').hidden=false;});</script></body></html>

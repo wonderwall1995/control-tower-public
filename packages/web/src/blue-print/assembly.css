@@ -1,0 +1,154 @@
+@scope (.bp-root) {
+  .bp-workspace {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(var(--ct-right), 55%);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .bp-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--ct-border);
+    background: var(--ct-surface);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .bp-side-tabs,
+  .bp-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .bp-side-tabs {
+    flex: none;
+    align-content: center;
+    min-height: var(--bp-header-height);
+    padding: 0 6px;
+    border-bottom: 1px solid var(--ct-border);
+  }
+  .bp-right .bp-side-tabs button:not(.ct-settings-btn) {
+    padding: 3px 8px;
+    color: var(--ct-text-3);
+    font-size: 12.5px;
+  }
+  .bp-right button:not(.ct-settings-btn) {
+    padding: 6px 8px;
+    border-radius: 4px;
+  }
+  .bp-right button[aria-pressed='true'] {
+    color: #1756ad;
+    background: var(--ct-surface-2);
+    font-weight: 600;
+  }
+  .bp-right .bp-side-tabs button[aria-pressed='true'] {
+    color: var(--ct-text);
+    font-weight: normal;
+  }
+  .bp-right .ct-right-resizer { left: 0; }
+  .bp-inspector {
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bp-inspector section,
+  .bp-inspector label,
+  .bp-part {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bp-inspector section + section {
+    border-top: 1px solid var(--ct-border);
+    padding-top: 12px;
+  }
+  .bp-inspector input,
+  .bp-inspector textarea,
+  .bp-inspector select {
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    background: var(--ct-bg);
+    color: inherit;
+    border: 1px solid var(--ct-border);
+    border-radius: 4px;
+    padding: 7px;
+  }
+  .bp-inspector textarea {
+    resize: vertical;
+  }
+  .bp-inspector button:not(.ct-settings-btn) {
+    background: var(--ct-surface-2);
+  }
+  .bp-inspector button.bp-primary {
+    background: #1756ad;
+    color: white;
+  }
+  .bp-inspector small {
+    color: var(--ct-text-2);
+    line-height: 1.45;
+  }
+  .bp-inspector p {
+    white-space: pre-wrap;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .bp-range label {
+    flex: 1;
+    min-width: 0;
+  }
+  .bp-part {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ct-border);
+  }
+  .bp-part > button:first-child {
+    text-align: left;
+    font-weight: 600;
+  }
+  .bp-inspector summary {
+    cursor: pointer;
+    padding: 6px 0;
+  }
+  .bp-error {
+    color: #c74231;
+  }
+  .bp-source:has(.bp-alert) {
+    grid-template-rows: var(--bp-header-height) var(--bp-header-height) auto minmax(0, 1fr) var(--bp-header-height);
+  }
+  .bp-source .bp-alert {
+    padding: 6px 12px;
+    color: #b24521;
+  }
+  @media (max-width: 850px) {
+    .bp-workspace {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 50% minmax(0, 1fr);
+    }
+    .bp-right { border-top: 1px solid var(--ct-border); }
+    .bp-right .ct-right-resizer {
+      display: none;
+    }
+  }
+  .bp-remote { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 6px; height: var(--bp-header-height); padding: 0 8px; border-bottom: 1px solid var(--ct-border); }
+  .bp-remote span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+  .bp-behavior { display: flex; flex-direction: column; gap: 4px; padding-left: 8px; border-left: 2px solid var(--ct-border-2); }
+  .bp-add { flex-wrap: nowrap; }
+  .bp-add input { flex: 1; }
+  .bp-inspector .bp-add button { flex: none; white-space: nowrap; }
+  .bp-check { display: flex; align-items: center; gap: 6px; }
+  .bp-check input { width: auto; }
+  .bp-pick { display: flex; align-items: flex-start; gap: 6px; }
+  .bp-inspector .bp-pick > input { width: auto; margin-top: 3px; }
+  .bp-pick > details { flex: 1; min-width: 0; }
+  .bp-bundle { border-left: 2px solid #4887cc; padding-left: 8px; }
+  .bp-bundle-code { overflow: auto; max-height: 260px; padding: 8px; border-radius: 6px; background: var(--ct-surface-2); font: 12px/18px Consolas, monospace; overflow-wrap: normal; }
+  .bp-relations button { text-align: left; }
+}

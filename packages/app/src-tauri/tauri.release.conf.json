@@ -1,0 +1,4 @@
+{
+  "build": { "frontendDist": "../splash" },
+  "bundle": { "active": true, "targets": ["nsis"], "resources": { "../payload/": "payload/" } }
+}

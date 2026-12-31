@@ -1,0 +1,29 @@
+.signal-dialog.log-dialog { width: min(1000px, calc(100vw - 32px)); }
+.log-viewer { font-size: 13px; min-width: 0; }
+.log-viewer .log-intro { margin-top: 0; }
+.log-source-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.log-source-status p { margin: 0; padding: 12px; border: 1px solid var(--ov-ink); border-radius: 8px; }
+.log-source-status small { display: block; }
+.log-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.log-filters label { display: grid; gap: 5px; max-width: 100%; }
+.log-filters select, .log-filters input { width: 100%; min-width: 0; padding: 7px; border: 1px solid var(--ov-ink); border-radius: 5px; color: var(--ov-ink); background: var(--ov-bg); font: inherit; }
+.log-search { flex: 1; min-width: 150px; }
+.log-viewer button { padding: 8px 12px; border: 1px solid var(--ov-ink); border-radius: 5px; background: var(--ov-bg); color: var(--ov-ink); }
+.log-viewer button:disabled { opacity: .6; cursor: default; }
+.log-empty { padding: 24px 12px; border: 1px solid var(--ov-ink); border-radius: 8px; }
+.log-list { list-style: none; padding: 0; margin: 14px 0; }
+.log-list li { border-bottom: 1px solid var(--ov-ink); padding: 12px 0; overflow-wrap: anywhere; }
+.log-list summary { cursor: pointer; line-height: 1.8; }
+.log-list summary > span, .log-list time { margin-right: 10px; }
+.log-project { font-family: var(--font-bold); }
+.log-level { font-size: 11px; border: 1px solid var(--ov-ink); padding: 2px 6px; border-radius: 4px; }
+.log-level-warning, .log-level-error { background: var(--ov-ink); color: var(--ov-bg); }
+.log-list dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px; padding: 8px 12px; }
+.log-list dd { margin: 0; }
+.log-list pre { padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--ov-ink); border-radius: 6px; }
+@media (max-width: 600px) { .log-dialog .dialog-head { padding-left: 16px; } .log-dialog .dialog-body { padding: 0 16px 16px; } .log-filters label { flex: 1 1 140px; } .log-source-status { grid-template-columns: minmax(0, 1fr); } }
+
+/* Feature runs (REQ-0023) */
+.run-events { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+.run-events li { margin: 2px 0; }
+.run-duration { margin-left: auto; font-size: 12px; }

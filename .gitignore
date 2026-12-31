@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+docs/ai/verification.json
+.local/
+# tc (legacy tc-to-json): service account keys and local sheet config never enter Git
+*.key.json
+.secrets/
+tc-to-json.config.json
+# Sync bases live in every source and rules dataDir (<dataDir>/.sync).
+data/tc/**/.sync/
+# Key-tagger (REQ-0018): only the sample workspace is tracked; real DB exports, uploads, caches, CED and backups stay local.
+data/key-tagger/DB-downloads/*
+!data/key-tagger/DB-downloads/웹데모/
+data/key-tagger/S3-downloads/
+data/key-tagger/local/tmp/
+data/key-tagger/CED/
+data/key-tagger/backups/
+data/key-tagger/.restoring-*/
