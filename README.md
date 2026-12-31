@@ -4,10 +4,114 @@
 
 흩어진 제품 정보를 같은 언어(JSON · YAML)로 옮기고 서로 연결해, "얼마나 테스트해야 하는가"와 "어디가 비어 있는가"를 다룹니다. 현재는 알파 단계이며 로컬에서 실행합니다.
 
+## 설치와 실행
+
+<details>
+<summary>설치 방법 펼치기</summary>
+
+### 1. 준비
+
+| 도구 | 버전 | 필요 여부 |
+|---|---|---|
+| Git | | 필수 |
+| Node.js | 26 | 필수 |
+| pnpm | 12.23.0 | 필수 |
+| Docker | | 실행 이력, Git-tracker, Grafana, API 테스트 격리 실행에 사용 |
+
+### 2. 내려받아 설치
+
+```powershell
+git clone https://github.com/wonderwall1995/control-tower-public.git
+cd control-tower-public
+pnpm install --frozen-lockfile
+```
+
+### 3. TC 설정 파일 만들기
+
+`data/tc/tc-to-json.config.json`을 만듭니다. 아래 내용이면 시트 연결 전에도 견본 TC(Web 41건, App 45건)를 바로 볼 수 있습니다. 이 파일은 Git에서 제외됩니다.
+
+```json
+{
+  "provider": { "type": "file", "path": "local-sheet.json" },
+  "idColumn": "ID",
+  "columns": ["ID", "대분류", "중분류", "소분류", "사전 조건", "동작", "기대 결과", "테스트데이터", "결과", "비고", "맥락", "환경"],
+  "axes": ["대분류", "중분류", "소분류", "환경"],
+  "contextColumn": "맥락",
+  "dataDir": ".",
+  "sources": [
+    { "key": "Web", "sheet": "Web" },
+    { "key": "App", "sheet": "App" }
+  ]
+}
+```
+
+### 4. 실행
+
+개발 모드:
+
+```powershell
+pnpm dev
+```
+
+브라우저에서 <http://127.0.0.1:5173>을 엽니다. Docker가 있으면 PostgreSQL과 Grafana도 함께 시작합니다. `Ctrl+C`로 화면과 API 서버를 종료하며, 컨테이너는 계속 실행됩니다.
+
+빌드해서 실행:
+
+```powershell
+pnpm build
+pnpm start
+```
+
+브라우저에서 <http://127.0.0.1:4310>을 엽니다.
+
+### 5. 실행 직후 해 볼 수 있는 것
+
+| 순서 | 화면 | 할 일 |
+|---|---|---|
+| 1 | `KT` | 왼쪽 `웹데모.public`에서 `bank_accounts.csv`를 열고, `Tagging`에서 `balance` 용어 노트를 확인합니다. |
+| 2 | `TC` | `JSON Suite`에서 `Web`을 골라 표를 보고, `Coverage`에서 TC가 0인 조합을 확인합니다. |
+
+### 6. 연결을 추가해 확장하기
+
+`CT` 화면의 `Settings`에 연결 정보를 입력합니다.
+
+| 연결 | 열리는 기능 |
+|---|---|
+| GitHub 토큰 | `BP` 저장소 가져오기, `GT` PR 기록, `SC` 저장소 점검 |
+| Docker | 실행 이력, Git-tracker, Grafana, API 테스트 격리 실행 |
+| Google 서비스 계정 | `TC`와 Google Sheets 연동 |
+| 제품 DB 주소 | `KT`의 DB 테이블 내려받기 |
+| Claude Code 로그인 | API 테스트 생성, AI 보안 검토 (사용량 발생) |
+
+Google Sheets를 연결할 때는 3단계 파일의 `provider`를 아래처럼 바꿉니다. 키 파일은 저장소 밖에 둡니다.
+
+```json
+"provider": {
+  "type": "sheets",
+  "spreadsheetId": "<스프레드시트 ID>",
+  "keyFile": "<서비스 계정 키 파일 경로>"
+}
+```
+
+화면 비교(`RD`)는 비교할 제품의 Playwright 테스트에서 캡처를 수집한 뒤 사용합니다. 순서는 [packages/rd/README.md](packages/rd/README.md)에 있습니다.
+
+### 자주 쓰는 명령
+
+| 명령 | 용도 |
+|---|---|
+| `pnpm dev` | 개발 모드 실행 |
+| `pnpm build` · `pnpm start` | 빌드 · 실행 |
+| `pnpm db:up` · `pnpm db:down` | PostgreSQL 시작 · 중지 |
+| `pnpm tc` | TC 동기화 명령 안내 |
+| `pnpm rd` | 화면 비교 CLI 안내 |
+| `pnpm app` | 데스크톱 앱 ([packages/app](packages/app/README.md)) |
+
+</details>
+
+- [설치와 실행](#설치와-실행)
 - [문제의식](#문제의식)
 - [접근](#접근)
 - [기능 매뉴얼](#기능-매뉴얼)
-- [설치와 실행](#설치와-실행)
 - [저장소 구조](#저장소-구조)
 - [계획](#계획)
 - [데이터와 보안](#데이터와-보안)
@@ -119,105 +223,6 @@ pnpm tc <명령>
 | Git-tracker (`/git-tracker`) | PR의 본문 · 리뷰 · 댓글 · 커밋을 시간순으로 보관하고 QA 메모를 로컬에 남깁니다. |
 | Security-checker (`/security-checker`) | 저장소 설정과 보안 공지를 대상 커밋과 대조합니다. 판정 근거가 부족한 항목은 `미확인`으로 분류합니다. |
 | API Factory (`/api-factory`) | 열린 PR의 영향을 받는 API 연산을 찾고 테스트를 격리된 Docker 환경에서 실행합니다. 실행은 사람이 시작합니다. |
-
-## 설치와 실행
-
-### 1. 준비
-
-| 도구 | 버전 | 필요 여부 |
-|---|---|---|
-| Git | | 필수 |
-| Node.js | 26 | 필수 |
-| pnpm | 12.23.0 | 필수 |
-| Docker | | 실행 이력, Git-tracker, Grafana, API 테스트 격리 실행에 사용 |
-
-### 2. 내려받아 설치
-
-```powershell
-git clone https://github.com/wonderwall1995/control-tower-public.git
-cd control-tower-public
-pnpm install --frozen-lockfile
-```
-
-### 3. TC 설정 파일 만들기
-
-`data/tc/tc-to-json.config.json`을 만듭니다. 아래 내용이면 시트 연결 전에도 견본 TC(Web 41건, App 45건)를 바로 볼 수 있습니다. 이 파일은 Git에서 제외됩니다.
-
-```json
-{
-  "provider": { "type": "file", "path": "local-sheet.json" },
-  "idColumn": "ID",
-  "columns": ["ID", "대분류", "중분류", "소분류", "사전 조건", "동작", "기대 결과", "테스트데이터", "결과", "비고", "맥락", "환경"],
-  "axes": ["대분류", "중분류", "소분류", "환경"],
-  "contextColumn": "맥락",
-  "dataDir": ".",
-  "sources": [
-    { "key": "Web", "sheet": "Web" },
-    { "key": "App", "sheet": "App" }
-  ]
-}
-```
-
-### 4. 실행
-
-개발 모드:
-
-```powershell
-pnpm dev
-```
-
-브라우저에서 <http://127.0.0.1:5173>을 엽니다. Docker가 있으면 PostgreSQL과 Grafana도 함께 시작합니다. `Ctrl+C`로 화면과 API 서버를 종료하며, 컨테이너는 계속 실행됩니다.
-
-빌드해서 실행:
-
-```powershell
-pnpm build
-pnpm start
-```
-
-브라우저에서 <http://127.0.0.1:4310>을 엽니다.
-
-### 5. 실행 직후 해 볼 수 있는 것
-
-| 순서 | 화면 | 할 일 |
-|---|---|---|
-| 1 | `KT` | 왼쪽 `웹데모.public`에서 `bank_accounts.csv`를 열고, `Tagging`에서 `balance` 용어 노트를 확인합니다. |
-| 2 | `TC` | `JSON Suite`에서 `Web`을 골라 표를 보고, `Coverage`에서 TC가 0인 조합을 확인합니다. |
-
-### 6. 연결을 추가해 확장하기
-
-`CT` 화면의 `Settings`에 연결 정보를 입력합니다.
-
-| 연결 | 열리는 기능 |
-|---|---|
-| GitHub 토큰 | `BP` 저장소 가져오기, `GT` PR 기록, `SC` 저장소 점검 |
-| Docker | 실행 이력, Git-tracker, Grafana, API 테스트 격리 실행 |
-| Google 서비스 계정 | `TC`와 Google Sheets 연동 |
-| 제품 DB 주소 | `KT`의 DB 테이블 내려받기 |
-| Claude Code 로그인 | API 테스트 생성, AI 보안 검토 (사용량 발생) |
-
-Google Sheets를 연결할 때는 3단계 파일의 `provider`를 아래처럼 바꿉니다. 키 파일은 저장소 밖에 둡니다.
-
-```json
-"provider": {
-  "type": "sheets",
-  "spreadsheetId": "<스프레드시트 ID>",
-  "keyFile": "<서비스 계정 키 파일 경로>"
-}
-```
-
-화면 비교(`RD`)는 비교할 제품의 Playwright 테스트에서 캡처를 수집한 뒤 사용합니다. 순서는 [packages/rd/README.md](packages/rd/README.md)에 있습니다.
-
-### 자주 쓰는 명령
-
-| 명령 | 용도 |
-|---|---|
-| `pnpm dev` | 개발 모드 실행 |
-| `pnpm build` · `pnpm start` | 빌드 · 실행 |
-| `pnpm db:up` · `pnpm db:down` | PostgreSQL 시작 · 중지 |
-| `pnpm tc` | TC 동기화 명령 안내 |
-| `pnpm rd` | 화면 비교 CLI 안내 |
-| `pnpm app` | 데스크톱 앱 ([packages/app](packages/app/README.md)) |
 
 ## 저장소 구조
 
