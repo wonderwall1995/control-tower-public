@@ -183,7 +183,6 @@ pnpm start
 |---|---|---|
 | 1 | `KT` | 왼쪽 `웹데모.public`에서 `bank_accounts.csv`를 열고, `Tagging`에서 `balance` 용어 노트를 확인합니다. |
 | 2 | `TC` | `JSON Suite`에서 `Web`을 골라 표를 보고, `Coverage`에서 TC가 0인 조합을 확인합니다. |
-| 3 | `KT` · `TC` | 용어 노트를 새로 적고, `맥락 문서 검색`에서 TC와의 연결을 확인합니다. |
 
 ### 6. 연결을 추가해 확장하기
 
